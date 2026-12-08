@@ -1,0 +1,611 @@
+/* =========================================================
+   Laboratorio JavaScript — Estilo "Liquid Glass"
+   Inspirado en la interfaz de vidrio de iOS
+   ========================================================= */
+
+:root {
+  /* Vidrio */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-bg-hover: rgba(255, 255, 255, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  --blur: blur(24px) saturate(180%);
+
+  /* Texto */
+  --text: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.72);
+
+  /* Colores de estado (estilo iOS) */
+  --ios-green: #30d158;
+  --ios-red: #ff6961;
+  --ios-orange: #ffb340;
+  --ios-gray: rgba(235, 235, 245, 0.6);
+  --ios-blue: #0a84ff;
+
+  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  padding: 110px 20px 60px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+
+  /* Fondo degradado tipo wallpaper de iPhone */
+  background: linear-gradient(135deg, #1a1446 0%, #3a1c71 35%, #7b2d8e 65%, #d76d77 100%);
+  background-attachment: fixed;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow-x: hidden;
+}
+
+/* Manchas de color difuminadas que se mueven detrás del vidrio */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.75;
+  pointer-events: none;
+  animation: flotar 18s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: -120px;
+  left: -120px;
+  background: radial-gradient(circle, #00c6ff 0%, #0072ff 70%);
+}
+
+body::after {
+  bottom: -160px;
+  right: -140px;
+  background: radial-gradient(circle, #ffb347 0%, #ff5e62 70%);
+  animation-delay: -9s;
+}
+
+@keyframes flotar {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(120px, 80px) scale(1.15); }
+  100% { transform: translate(-60px, 140px) scale(0.95); }
+}
+
+/* ---------- Superficies de vidrio ---------- */
+nav,
+section,
+form#formRegistro,
+table {
+  /* Capa base con un ligero degradado: más claro arriba-izquierda */
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.12) 100%);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    var(--glass-shadow),
+    /* luz que entra por el borde superior e izquierdo */
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.75),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.35),
+    /* sombra en el borde inferior: da grosor al vidrio */
+    inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -12px 24px -12px rgba(0, 0, 0, 0.25),
+    /* resplandor interno suave */
+    inset 0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+nav,
+section,
+form#formRegistro {
+  isolation: isolate;
+}
+
+section,
+form#formRegistro {
+  position: relative;
+}
+
+/* Borde especular: anillo brillante en degradado (esquinas encendidas) */
+nav::before,
+section::before,
+form#formRegistro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.25) 22%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.3) 82%,
+    rgba(255, 255, 255, 0.8) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Reflejo curvo en la parte superior, como luz sobre vidrio */
+nav::after,
+section::after,
+form#formRegistro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 40%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Destello diagonal suave que recorre las tarjetas cada cierto tiempo */
+section,
+form#formRegistro {
+  overflow: hidden;
+}
+
+section > :first-child::before,
+form#formRegistro > :first-child::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: rotate(20deg);
+  animation: destello 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes destello {
+  0%, 70% { left: -60%; }
+  100% { left: 130%; }
+}
+
+/* ---------- Barra de navegación flotante (tipo pill) ---------- */
+nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  max-width: calc(100% - 32px);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  transition: background 0.25s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-highlight);
+}
+
+nav a:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Tarjetas ---------- */
+section,
+form#formRegistro {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  animation: aparecer 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Tarjeta de bienvenida en el inicio */
+body > section:only-of-type h1 {
+  margin-bottom: 12px;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Tipografía ---------- */
+h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+body > h2 {
+  margin: 16px 0 0;
+}
+
+p {
+  color: var(--text-soft);
+  text-align: center;
+}
+
+section p,
+section > div {
+  margin-top: 16px;
+}
+
+/* ---------- Formularios ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+form br {
+  display: none;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  margin-top: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.12),
+    0 0 20px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+/* Las opciones del desplegable no admiten transparencia */
+option {
+  background: #2a1d5c;
+  color: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Página final: cada campo agrupado */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.radios {
+  display: flex;
+  gap: 10px;
+}
+
+.radios label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.radios label:has(input:checked) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+input[type="radio"] {
+  accent-color: var(--ios-blue);
+}
+
+/* Mensajes de error bajo los campos */
+small {
+  min-height: 1.1em;
+  font-size: 0.8rem;
+  color: var(--ios-red);
+}
+
+/* ---------- Botones de vidrio ---------- */
+button,
+input[type="submit"] {
+  margin-top: 12px;
+  padding: 13px 24px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  /* 1: banda de brillo que cruza al pasar el ratón
+     2: reflejo superior (la "gota" de luz del botón)
+     3: cuerpo del vidrio */
+  background:
+    linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat,
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.08));
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -8px 14px -8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-position 0.7s ease, box-shadow 0.2s;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background-position: 150% 0, 0 0, 0 0;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    0 0 18px rgba(255, 255, 255, 0.25),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.25),
+    inset 0 -8px 14px -8px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+button:active,
+input[type="submit"]:active {
+  transform: scale(0.96);
+}
+
+/* Botones destructivos */
+#btnLimpiarTodo,
+td button {
+  background:
+    linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat,
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 105, 97, 0.55), rgba(255, 69, 58, 0.25));
+  border-color: rgba(255, 160, 150, 0.7);
+}
+
+#btnLimpiarTodo:hover,
+td button:hover {
+  background-position: 150% 0, 0 0, 0 0;
+}
+
+/* Página 6: select y botón sueltos dentro de la tarjeta */
+section > select {
+  margin-bottom: 4px;
+}
+
+section > button {
+  width: 100%;
+}
+
+/* ---------- Lista de inventario ---------- */
+ul {
+  list-style: none;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+li {
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  color: var(--text-soft);
+}
+
+li strong {
+  color: var(--text);
+}
+
+/* ---------- Mensajes de estado ----------
+   El JS pone colores en línea (green, red, gray, orange) pensados
+   para fondo blanco. Aquí se cambian por tonos iOS legibles sobre vidrio. */
+[style*="color: green"] { color: var(--ios-green) !important; }
+[style*="color: red"]   { color: var(--ios-red) !important; }
+[style*="color: gray"]  { color: var(--ios-gray) !important; }
+[style*="color: orange"]{ color: var(--ios-orange) !important; }
+
+#estadoSistema:not(:empty),
+#resultadoCallback:not(:empty),
+#resultadoCallback2:not(:empty),
+#mensajeInventario:not(:empty),
+#estadoPedido:not(:empty) {
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+#estadoSistema:empty {
+  display: none;
+}
+
+/* ---------- Tabla (página final) ---------- */
+table {
+  width: 100%;
+  max-width: 960px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+}
+
+th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr {
+  transition: background 0.2s;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+td[colspan] {
+  text-align: center;
+  color: var(--text-soft);
+  padding: 28px;
+}
+
+td button {
+  margin: 0;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
+
+#contador {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 0 8px;
+  text-align: center;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  body {
+    padding-top: 150px;
+  }
+
+  section,
+  form#formRegistro {
+    padding: 24px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Accesibilidad: respetar "reducir movimiento" */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  body::before,
+  body::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
