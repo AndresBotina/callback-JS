@@ -48,9 +48,8 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 
-  /* Fondo degradado tipo wallpaper de iPhone */
-  background: linear-gradient(135deg, #1a1446 0%, #3a1c71 35%, #7b2d8e 65%, #d76d77 100%);
-  background-attachment: fixed;
+  /* Fondo geométrico en blanco y negro */
+  background: #0b0b0b url("fondo.svg") center / cover no-repeat fixed;
 
   display: flex;
   flex-direction: column;
@@ -59,7 +58,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Manchas de color difuminadas que se mueven detrás del vidrio */
+/* Focos de luz blanca que se mueven sobre las figuras */
 body::before,
 body::after {
   content: "";
@@ -68,8 +67,8 @@ body::after {
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.75;
+  filter: blur(110px);
+  opacity: 0.22;
   pointer-events: none;
   animation: flotar 18s ease-in-out infinite alternate;
 }
@@ -77,13 +76,13 @@ body::after {
 body::before {
   top: -120px;
   left: -120px;
-  background: radial-gradient(circle, #00c6ff 0%, #0072ff 70%);
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0) 70%);
 }
 
 body::after {
   bottom: -160px;
   right: -140px;
-  background: radial-gradient(circle, #ffb347 0%, #ff5e62 70%);
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0) 70%);
   animation-delay: -9s;
 }
 
@@ -100,7 +99,8 @@ form#formRegistro,
 table {
   /* Capa base con un ligero degradado: más claro arriba-izquierda */
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.12) 100%);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.12) 100%),
+    rgba(18, 18, 18, 0.45);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -277,6 +277,12 @@ body > h2 {
   margin: 16px 0 0;
 }
 
+body > h1,
+body > h2,
+body > p {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
 p {
   color: var(--text-soft);
   text-align: center;
@@ -352,7 +358,7 @@ select {
 
 /* Las opciones del desplegable no admiten transparencia */
 option {
-  background: #2a1d5c;
+  background: #1e1e1e;
   color: #fff;
 }
 

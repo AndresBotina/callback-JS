@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="rayas" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="14" height="14" fill="#0d0d0d"/>
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#ffffff" stroke-width="5"/>
+    </pattern>
+    <pattern id="puntos" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="3" fill="#ffffff"/>
+    </pattern>
+  </defs>
+
+  <!-- Base -->
+  <rect width="1600" height="1000" fill="#0b0b0b"/>
+
+  <!-- Grandes planos -->
+  <polygon points="0,0 620,0 180,560" fill="#1c1c1c"/>
+  <polygon points="1600,1000 900,1000 1600,380" fill="#1a1a1a"/>
+  <polygon points="420,1000 760,520 1080,1000" fill="#242424"/>
+  <polygon points="980,0 1600,0 1600,260 1250,420" fill="#161616"/>
+
+  <!-- Triángulos blancos y grises -->
+  <polygon points="140,140 420,60 300,360" fill="#f2f2f2"/>
+  <polygon points="1180,620 1420,520 1360,860" fill="#ffffff"/>
+  <polygon points="760,90 900,250 650,300" fill="#8a8a8a"/>
+  <polygon points="60,640 260,820 30,940" fill="#d9d9d9"/>
+  <polygon points="1460,90 1560,300 1340,240" fill="#5c5c5c"/>
+  <polygon points="980,700 1060,860 880,900" fill="#bdbdbd"/>
+
+  <!-- Triángulos rayados -->
+  <polygon points="520,420 820,380 700,700" fill="url(#rayas)"/>
+  <polygon points="1300,300 1560,420 1380,560" fill="url(#rayas)"/>
+
+  <!-- Círculos -->
+  <circle cx="1080" cy="200" r="130" fill="#ffffff"/>
+  <circle cx="1080" cy="200" r="70" fill="#0b0b0b"/>
+  <circle cx="360" cy="720" r="160" fill="none" stroke="#ffffff" stroke-width="14"/>
+  <circle cx="1480" cy="900" r="90" fill="url(#puntos)"/>
+  <circle cx="620" cy="180" r="38" fill="#ffffff"/>
+  <circle cx="860" cy="820" r="60" fill="#3a3a3a"/>
+  <circle cx="200" cy="420" r="22" fill="#ffffff"/>
+  <circle cx="1250" cy="470" r="14" fill="#ffffff"/>
+
+  <!-- Rectángulos girados -->
+  <rect x="880" y="420" width="240" height="120" fill="#e6e6e6" transform="rotate(-24 1000 480)"/>
+  <rect x="40" y="200" width="90" height="300" fill="url(#puntos)" transform="rotate(14 85 350)"/>
+  <rect x="1180" y="40" width="160" height="160" fill="none" stroke="#9e9e9e" stroke-width="10" transform="rotate(38 1260 120)"/>
+  <rect x="600" y="840" width="200" height="70" fill="#ffffff" transform="rotate(9 700 875)"/>
+
+  <!-- Líneas sueltas -->
+  <line x1="0" y1="560" x2="560" y2="300" stroke="#ffffff" stroke-width="6"/>
+  <line x1="700" y1="0" x2="1000" y2="1000" stroke="#4d4d4d" stroke-width="3"/>
+  <line x1="1600" y1="620" x2="980" y2="980" stroke="#ffffff" stroke-width="2"/>
+  <line x1="1150" y1="0" x2="1450" y2="700" stroke="#7a7a7a" stroke-width="18"/>
+  <line x1="300" y1="0" x2="80" y2="300" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- Semicírculo y arco -->
+  <path d="M 1500 520 A 120 120 0 0 1 1500 760 Z" fill="#cfcfcf"/>
+  <path d="M 420 380 A 140 140 0 0 1 700 380" fill="none" stroke="#bdbdbd" stroke-width="8"/>
+
+  <!-- Cruces -->
+  <path d="M 940 330 l 30 30 m 0 -30 l -30 30" stroke="#ffffff" stroke-width="6"/>
+  <path d="M 120 900 l 30 30 m 0 -30 l -30 30" stroke="#ffffff" stroke-width="6"/>
+  <path d="M 1520 160 l 24 24 m 0 -24 l -24 24" stroke="#ffffff" stroke-width="5"/>
+</svg>
